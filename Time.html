@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Converter - METRICX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/logo.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+                <span class="brand-name">METRICX</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <form class="d-flex">
+                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </li>
+                       <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Conversions
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="length.html">• Length</a></li>
+                            <li><a class="dropdown-item" href="area.html">• Area</a></li>
+                            <li><a class="dropdown-item" href="mass.html">• Mass</a></li>
+                            <li><a class="dropdown-item" href="temperature.html">• Temperature</a></li>
+                            <li><a class="dropdown-item" href="currency.html">• Currency</a></li>
+                            <li><a class="dropdown-item" href="volume.html">• Volume</a></li>
+                            <li><a class="dropdown-item" href="speed.html">• Speed</a></li>
+                            <li><a class="dropdown-item" href="energy.html">• Energy</a></li>
+                            <li><a class="dropdown-item" href="time.html">• Time</a></li>
+                            <li><a class="dropdown-item" href="pressure.html">• pressure</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="history.html">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="articles.html">Articles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faqs.html">FAQs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+  <!-- Page Header -->
+  <section class="page-header py-5 text-center">
+    <div class="container">
+      <h1 class="page-title">Time Converter</h1>
+      <p class="page-subtitle">Convert between seconds, minutes, hours, and days</p>
+    </div>
+  </section>
+
+  <!-- Converter Box -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="converter-card">
+            <h2 class="converter-title">Time Conversion Tool</h2>
+            <div class="converter-form">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">From</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="fromValue" placeholder="Enter value" step="any">
+                    <select class="form-select" id="fromUnit">
+                      <option value="second">Seconds</option>
+                      <option value="minute">Minutes</option>
+                      <option value="hour">Hours</option>
+                      <option value="day">Days</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">To</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="toValue" placeholder="Result" readonly>
+                    <select class="form-select" id="toUnit">
+                      <option value="second">Seconds</option>
+                      <option value="minute" selected>Minutes</option>
+                      <option value="hour">Hours</option>
+                      <option value="day">Days</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center">
+                <button class="btn btn-primary btn-lg" onclick="convertTime()">Convert</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row mt-5">
+  <div class="col-12" data-aos="fade-up">
+    <h3 class="section-title text-center mb-4">Common Time Conversions</h3>
+    <div class="row">
+      
+      <div class="col-md-6 mb-3">
+        <div class="conversion-example">
+          <h5>1 Minute =</h5>
+          <ul>
+            <li>60 Seconds</li>
+            <li>0.0167 Hours</li>
+            <li>0.000694 Days</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-3">
+        <div class="conversion-example">
+          <h5>1 Hour =</h5>
+          <ul>
+            <li>60 Minutes</li>
+            <li>3,600 Seconds</li>
+            <li>0.0417 Days</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-3">
+        <div class="conversion-example">
+          <h5>1 Day =</h5>
+          <ul>
+            <li>24 Hours</li>
+            <li>1,440 Minutes</li>
+            <li>86,400 Seconds</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-3">
+        <div class="conversion-example">
+          <h5>1 Second =</h5>
+          <ul>
+            <li>0.0167 Minutes</li>
+            <li>0.000278 Hours</li>
+            <li>0.00001157 Days</li>
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+      <!-- Time Definition Box -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="definition-box text-center">
+            <h3>What is Time?</h3>
+            <p><strong>Time</strong> is the ongoing sequence of events taking place. 
+            In measurement, it is expressed in units like seconds, minutes, hours, and days. 
+            For example, 60 seconds make 1 minute, 60 minutes make 1 hour, and 24 hours make 1 day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <footer class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">METRICX</h5>
+                    <p class="footer-text">Your ultimate tool for seamless metric conversions. Convert with precision and confidence across all measurement units.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-subtitle">Conversions</h6>
+                    <ul class="footer-links">
+                        <li><a href="length.html">Length</a></li>
+                        <li><a href="area.html">Area</a></li>
+                        <li><a href="mass.html">Mass</a></li>
+                        <li><a href="temperature.html">Temperature</a></li>
+                        <li><a href="currency.html">Currency</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-subtitle">More Tools</h6>
+                    <ul class="footer-links">
+                        <li><a href="volume.html">Volume</a></li>
+                        <li><a href="speed.html">Speed</a></li>
+                        <li><a href="energy.html">Energy</a></li>
+                        <li><a href="time.html">Time</a></li>
+                        <li><a href="pressure.html">Pressure</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-subtitle">Resources</h6>
+                    <ul class="footer-links">
+                        <li><a href="articles.html">Articles</a></li>
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-subtitle">Company</h6>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="footer-copyright">Copyright &copy; 2025 METRICX. All Rights Reserved.</small>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="footer-made-with">Made with ❤️ for precision and accuracy</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/area-converter.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script>
+    function convertTime() {
+      let fromValue = parseFloat(document.getElementById("fromValue").value);
+      let fromUnit = document.getElementById("fromUnit").value;
+      let toUnit = document.getElementById("toUnit").value;
+
+      if (isNaN(fromValue)) {
+        alert("Please enter a value!");
+        return;
+      }
+
+      // Convert input to seconds first
+      let seconds;
+      switch (fromUnit) {
+        case "second": seconds = fromValue; break;
+        case "minute": seconds = fromValue * 60; break;
+        case "hour": seconds = fromValue * 3600; break;
+        case "day": seconds = fromValue * 86400; break;
+      }
+
+      // Convert seconds to target unit
+      let result;
+      switch (toUnit) {
+        case "second": result = seconds; break;
+        case "minute": result = seconds / 60; break;
+        case "hour": result = seconds / 3600; break;
+        case "day": result = seconds / 86400; break;
+      }
+
+      document.getElementById("toValue").value = result;
+    }
+    </script>
+</body>
+</html>
+
+
+
